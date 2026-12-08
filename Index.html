@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRPS  – Job Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SIGN IN / SIGN UP ============ -->
+<main id="auth" class="auth">
+  <section class="auth-side">
+    <h1>SRPS </h1>
+    <p>Jobs that match your skills, and a clear view of every application you send.</p>
+  </section>
+
+  <section class="auth-card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="signin" role="tab">Sign in</button>
+      <button class="tab" data-tab="signup" role="tab">Create account</button>
+    </div>
+
+    <form id="signinForm" novalidate>
+      <label>Sign in as
+        <select id="siRole"><option value="user">Job seeker</option><option value="admin">Admin</option></select>
+      </label>
+      <label>Email <input type="email" id="siEmail" autocomplete="email" required></label>
+      <label>Password <input type="password" id="siPass" autocomplete="current-password" required></label>
+      <p class="msg" id="siMsg" role="alert"></p>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="hint">Demo admin: admin@jobportal.com / admin123</p>
+    </form>
+
+    <form id="signupForm" novalidate hidden>
+      <label>Full name <input type="text" id="suName" autocomplete="name" required></label>
+      <label>Email <input type="email" id="suEmail" autocomplete="email" required></label>
+      <label>Password <input type="password" id="suPass" autocomplete="new-password" minlength="6" required></label>
+      <label>Confirm password <input type="password" id="suPass2" autocomplete="new-password" required></label>
+      <p class="msg" id="suMsg" role="alert"></p>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+  </section>
+</main>
+
+<!-- ============ DASHBOARD SHELL ============ -->
+<div id="app" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">HireNest</div>
+    <nav id="menu" aria-label="Main menu"></nav>
+    <button class="logout" id="logoutBtn">Logout</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+      <h2 id="viewTitle">Dashboard</h2>
+      <span class="who" id="who"></span>
+    </header>
+    <section id="view" class="view"></section>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
